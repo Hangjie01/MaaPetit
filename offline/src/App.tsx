@@ -4,6 +4,7 @@ import { AppFooter } from '@/components/shell/AppFooter';
 import { AppHeader } from '@/components/shell/AppHeader';
 import { MobileTabBar } from '@/components/shell/MobileTabBar';
 import { PageLoading } from '@/components/shell/PageLoading';
+import { PwaUpdateBanner } from '@/components/shell/PwaUpdateBanner';
 import { useHashRoute } from '@/hooks/useHashRoute';
 import { useTheme } from '@/hooks/useTheme';
 import { APP_NAME } from '@/lib/appInfo';
@@ -60,6 +61,7 @@ export default function App() {
 
       <AppFooter />
       <MobileTabBar active={activeTool} onSelectTool={selectTool} />
+      <PwaUpdateBanner />
 
       <Toaster
         theme={resolvedTheme}

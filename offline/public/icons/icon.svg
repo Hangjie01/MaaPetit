@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="星岛工坊">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <path d="M256 388 V242" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+  <path d="M256 300 C196 300 134 264 122 190 C192 178 248 218 256 300 Z" fill="#ffffff"/>
+  <path d="M256 260 C310 254 374 212 392 134 C324 128 268 170 256 260 Z" fill="#ffffff" fill-opacity="0.96"/>
+  <circle cx="360" cy="368" r="22" fill="#facc15"/>
+  <circle cx="154" cy="356" r="12" fill="#facc15" fill-opacity="0.9"/>
+</svg>
