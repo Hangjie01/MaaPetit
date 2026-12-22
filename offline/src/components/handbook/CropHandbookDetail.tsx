@@ -4,7 +4,7 @@ import { CROP_CATALOG, type CropDef } from '@/utils/cropPlanting';
 import { cropDetails, dreamcrownNotes } from '@/utils/handbookCrops';
 import { uiLanguage } from '@/i18n';
 import { isVietnameseLanguage, localizedItemName } from '@/utils/handbook';
-import { localizeFlowerText } from '@/utils/handbookFlowers';
+import { localizeFlowerText } from '@/utils/flowerText';
 import { HandbookItemIcon } from './HandbookItemIcon';
 import { HandbookHero, HandbookLink, HandbookSection, handbookControl } from './HandbookUI';
 

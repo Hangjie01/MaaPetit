@@ -1,43 +1,73 @@
-import { useTranslation } from 'react-i18next';
-import { CROP_CATALOG } from '@/utils/cropPlantingData';
-import { FLOWER_FAMILIES, FLOWER_RECIPES } from '@/utils/flowerHybrid';
+import { lazy, Suspense, useCallback, useEffect } from 'react';
+import { Toaster } from 'sonner';
+import { AppFooter } from '@/components/shell/AppFooter';
+import { AppHeader } from '@/components/shell/AppHeader';
+import { MobileTabBar } from '@/components/shell/MobileTabBar';
+import { PageLoading } from '@/components/shell/PageLoading';
+import { useHashRoute } from '@/hooks/useHashRoute';
+import { useTheme } from '@/hooks/useTheme';
+import { APP_NAME } from '@/lib/appInfo';
+import { defaultRouteForTool, type AppRoute, type ToolId } from '@/lib/router';
 
-/**
- * D1 可编译骨架：只验证工程、i18n 与纯逻辑迁移链路。
- * 正式外壳（两个整页容器、hash 路由、离线与 PWA）在 D2–D4 接入。
- */
-export default function App() {
-  const { t } = useTranslation();
+// 两个工具与关于页按路由懒加载，首屏只加载壳与当前工具（NFR-01）。
+const CropPage = lazy(() => import('@/pages/CropPage'));
+const FlowerPage = lazy(() => import('@/pages/FlowerPage'));
+const AboutPage = lazy(() => import('@/pages/AboutPage'));
 
-  return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center gap-6 px-6 py-12">
-      <header className="space-y-2">
-        <p className="text-sm font-medium tracking-wide opacity-60">D1 · 可编译骨架</p>
-        <h1 className="text-2xl font-semibold sm:text-3xl">星岛工坊 Offline</h1>
-        <p className="max-w-xl text-sm leading-relaxed opacity-75">
-          脱离游戏与自动化的离线工具站。当前仅迁入纯逻辑、内嵌数据与单元测试，
-          界面外壳将在后续阶段接入。
-        </p>
-      </header>
-
-      <section className="grid gap-3 sm:grid-cols-3">
-        <Stat label="作物图鉴条目" value={CROP_CATALOG.length} />
-        <Stat label="花朵花系" value={FLOWER_FAMILIES.length} />
-        <Stat label="杂交配方" value={FLOWER_RECIPES.length} />
-      </section>
-
-      <p className="text-xs opacity-60">
-        i18n 已就绪：{t('flowerWorkbench.title')}
-      </p>
-    </main>
-  );
+function documentTitle(route: AppRoute): string {
+  if (route.tool === 'crop') return `作物 · 堆肥 · ${APP_NAME}`;
+  if (route.tool === 'flower') return `花朵杂交 · ${APP_NAME}`;
+  return `关于 · ${APP_NAME}`;
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+export default function App() {
+  const { route, navigate } = useHashRoute();
+  const resolvedTheme = useTheme();
+  const activeTool: ToolId | 'about' = route.tool;
+
+  const selectTool = useCallback((tool: ToolId) => {
+    if (route.tool === tool) return;
+    navigate(defaultRouteForTool(tool));
+  }, [navigate, route.tool]);
+
+  useEffect(() => {
+    document.title = documentTitle(route);
+  }, [route]);
+
   return (
-    <div className="rounded-2xl border border-black/10 bg-white/60 p-4 dark:border-white/15 dark:bg-white/5">
-      <div className="text-2xl font-semibold tabular-nums">{value}</div>
-      <div className="mt-1 text-xs opacity-65">{label}</div>
+    <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-bg-canvas text-text-primary">
+      <AppHeader active={activeTool} onSelectTool={selectTool} />
+
+      <main className="flex min-h-0 flex-1 flex-col">
+        <div className="mx-auto flex min-h-0 w-full max-w-[1200px] flex-1 flex-col">
+          <Suspense fallback={<PageLoading />}>
+            {route.tool === 'crop' && (
+              <CropPage
+                tab={route.tab}
+                onTabChange={(tab) => navigate({ tool: 'crop', tab }, { replace: true })}
+              />
+            )}
+            {route.tool === 'flower' && (
+              <FlowerPage
+                tab={route.tab}
+                onTabChange={(tab) => navigate({ tool: 'flower', tab }, { replace: true })}
+              />
+            )}
+            {route.tool === 'about' && <AboutPage />}
+          </Suspense>
+        </div>
+      </main>
+
+      <AppFooter />
+      <MobileTabBar active={activeTool} onSelectTool={selectTool} />
+
+      <Toaster
+        theme={resolvedTheme}
+        position="top-center"
+        toastOptions={{
+          className: '!bg-bg-secondary !text-text-primary !border !border-border',
+        }}
+      />
     </div>
   );
 }

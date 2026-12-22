@@ -1,5 +1,7 @@
-import { addDict, match } from 'pinyin-pro';
-
+/**
+ * 拼音搜索引擎：按需懒加载 pinyin-pro（词典体积较大，不进首屏与工具初始增量包）。
+ * 引擎未就绪时先做字面匹配；加载完成后通过订阅通知界面重新过滤。
+ */
 /**
  * 补充星布谷地生物/图鉴中的生僻鱼类汉字读音，确保全量图鉴 100% 支持拼音与首字母速查：
  * - 鿕 (U+9FD5): 玫瑰鿕 (Rose Danio) -> dàn
@@ -10,7 +12,35 @@ const EXTRA_HANZI_PINYIN: Record<string, string> = {
   䰾: 'bā',
 };
 
-addDict(EXTRA_HANZI_PINYIN);
+type PinyinModule = typeof import('pinyin-pro');
+
+let engine: { match: PinyinModule['match'] } | null = null;
+let enginePromise: Promise<void> | null = null;
+const readyListeners = new Set<() => void>();
+
+export function isPinyinEngineReady(): boolean {
+  return engine !== null;
+}
+
+export function subscribePinyinEngine(listener: () => void): () => void {
+  readyListeners.add(listener);
+  return () => { readyListeners.delete(listener); };
+}
+
+/** 幂等地加载本地拼音词典；加载失败时保持字面匹配可用。 */
+export function ensurePinyinEngine(): Promise<void> {
+  if (engine) return Promise.resolve();
+  if (!enginePromise) {
+    enginePromise = import('pinyin-pro')
+      .then((mod) => {
+        mod.addDict(EXTRA_HANZI_PINYIN);
+        engine = { match: mod.match };
+        for (const listener of readyListeners) listener();
+      })
+      .catch(() => { enginePromise = null; });
+  }
+  return enginePromise;
+}
 
 const ASCII_LETTER_RE = /[a-z]/;
 const CJK_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
@@ -99,6 +129,8 @@ function matchesNormalizedNeedle(text: string, needle: string): boolean {
   if (normalized.toLowerCase().includes(needle)) return true;
   if (!ASCII_LETTER_RE.test(needle) || !CJK_RE.test(normalized)) return false;
 
+  if (!engine) return false;
+  const { match } = engine;
   const firstHit = match(normalized, needle, PINYIN_MATCH_OPTIONS);
   if (!firstHit) return false;
   if (firstHit[0] === 0) return true;

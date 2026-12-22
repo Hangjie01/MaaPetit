@@ -26,6 +26,14 @@ const URL_ALLOWLIST = [
   /^https:\/\/locize\.com\/?$/,                                       // i18next 支持提示文案
   /^https:\/\/gameta\.gg\//,                                          // 染料资料来源注释
   /^https:\/\/planettender\.com\//,                                   // 染料资料来源注释
+  /^https:\/\/github\.com\/Hangjie01\/MaaPetit/,                     // 对应源码 / Issues 外链（<a href>）
+  /^https:\/\/github\.com\/architect9331\/MaaPetit/,                // 上游仓库外链（<a href>）
+  // 内嵌图鉴数据中的资料来源标注（仅文本元数据，随数据打入产物，不发起请求）
+  /^https?:\/\/(?:www\.)?taoxyun\.com\//,
+  /^https:\/\/petitplanet\.life\//,
+  /^https:\/\/www\.acgnla\.com\//,
+  /^https?:\/\/(?:www\.)?yxol\.net\//,
+  /^https:\/\/wiki\.biligame\.com\//,
 ];
 
 const RULES = [

@@ -1,6 +1,5 @@
 import data from '@/data/handbook/flowerDetails.json';
 import { FLOWER_FAMILIES, flowerKey, getFamilyColorTiers, getFlowerIconName, type FlowerColorId, type FlowerFamilyId } from './flowerHybrid';
-import { uiLanguage } from '@/i18n';
 import { handbookName } from './handbook';
 import { isletById } from './handbookStarsea';
 import type { FlowerInventory } from './flowerBoard';
@@ -66,35 +65,7 @@ export function withShopFlowers(stock: FlowerInventory): FlowerInventory {
   return result;
 }
 
-/** Chinese-only strings in flowerDetails.json that have a `flowerWorkbench.*` translation. */
-const FLOWER_TEXT_KEYS: Readonly<Record<string, string>> = {
-  '中文 Wiki': 'sourceChineseWiki',
-  '英文 Wiki': 'sourceEnglishWiki',
-  'PetitPlanet.ink': 'sourcePetitPlanet',
-  'GameNavi': 'sourceGameNavi',
-  'PetitPlanetDex': 'sourcePetitPlanetDex',
-  格连商店: 'seedShopGlenn',
-  碎钱: 'currencyCoins',
-  完成友邻事件: 'sourceNeighborEvent',
-  开启禾夏星海旅行惊喜箱可能获得: 'sourceHexiaBox',
-  开启塔法星海旅行惊喜箱可能获得: 'sourceTaffehBox',
-  开启沐雪季星海旅行惊喜箱可能获得: 'sourceSnowBox',
-};
-
-/** The handbook data is written in Chinese, so free-form notes are only shown to Chinese UIs. */
-export function readsFlowerDataText(language: string): boolean {
-  return uiLanguage(language).toLowerCase().startsWith('zh');
-}
-
-/**
- * Localizes a Chinese flower data string (shop, currency, seed source). Returns undefined when the
- * UI cannot read Chinese and no translation exists, so callers can hide it instead of showing Chinese.
- */
-export function localizeFlowerText(text: string, t: (key: string) => string, language: string): string | undefined {
-  const key = FLOWER_TEXT_KEYS[text];
-  if (key) return t(`flowerWorkbench.${key}`);
-  return readsFlowerDataText(language) ? text : undefined;
-}
+export { localizeFlowerText, readsFlowerDataText } from './flowerText';
 
 /** Islet names come from the Starsea catalog; Vietnamese names come from viNames.json (gameta Starsea map). */
 export function flowerIsletName(islet: { id: string; name: string }, language: string): string {

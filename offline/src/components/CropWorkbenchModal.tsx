@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ConfirmDialog } from './ConfirmDialog';
 import { useTranslation } from 'react-i18next';
 import { useSaveWorkbenchProgress } from '@/hooks/useSaveWorkbenchProgress';
+import { usePinyinEngineReady } from '@/hooks/usePinyinEngine';
 import { CollectIcon, CollectIconHint } from './handbook/CollectIcon';
 import clsx from 'clsx';
 import { SelectDropdown } from './ui/SelectDropdown';
@@ -70,7 +71,7 @@ import {
   type MutantColorTag,
 } from '@/utils/cropPlanting';
 import type { FlowerColorId, FlowerFamilyId } from '@/utils/flowerHybrid';
-import { getFlowerDisplayName } from '@/utils/flowerLabels';
+import { flowerDisplayName as getFlowerDisplayName } from '@/utils/flowerText';
 
 const CROP_OWNED_KEY = 'maapetit-crop-owned-v1';
 const CROP_META_KEY = 'maapetit-crop-meta-v1';
@@ -85,6 +86,8 @@ export interface CropWorkbenchModalProps {
   variant?: 'modal' | 'page';
   backBanner?: ReactNode;
   initialTab?: CropWorkbenchTab;
+  /** 页面模式下页签切换时通知外层（用于 hash 路由同步）；弹窗模式可省略。 */
+  onTabChange?: (tab: CropWorkbenchTab) => void;
   initialCropSeedId?: number | null;
   jumpSeq?: number;
   onJumpToFlower?: (family: FlowerFamilyId, color: FlowerColorId) => void;
@@ -165,11 +168,13 @@ export function CropWorkbenchModal({
   variant = 'modal',
   backBanner,
   initialTab = 'radiant',
+  onTabChange,
   initialCropSeedId,
   jumpSeq,
   onJumpToFlower,
 }: CropWorkbenchModalProps) {
   const { t, i18n } = useTranslation();
+  usePinyinEngineReady();
   const lang = uiLanguage(i18n.language);
   const isZh = lang.toLowerCase().startsWith('zh');
   const extraCropLocale = resolveExtraCropLocale(lang);
@@ -212,6 +217,10 @@ export function CropWorkbenchModal({
     onEscape: detailCrop ? () => setDetailSeed(null) : navigationBack ?? onClose,
   });
   const [tab, setTab] = useState<CropWorkbenchTab>(initialTab);
+  const changeTab = useCallback((next: CropWorkbenchTab) => {
+    setTab(next);
+    onTabChange?.(next);
+  }, [onTabChange]);
   const [now, setNow] = useState(() => Date.now());
 
   // 持久化状态：种植等级、梦幻果王保底计数、153 种果实图鉴
@@ -459,7 +468,7 @@ export function CropWorkbenchModal({
               layoutKey={cropTabs.map((item) => item.label).join('|')}
               onSelect={(id) => {
                 setDetailSeed(null);
-                setTab(id);
+                changeTab(id);
               }}
             />
           }
@@ -497,7 +506,7 @@ export function CropWorkbenchModal({
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => { setDetailSeed(null); setTab(item.id); }}
+                    onClick={() => { setDetailSeed(null); changeTab(item.id); }}
                     className={clsx(
                       'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all',
                       active
@@ -537,7 +546,7 @@ export function CropWorkbenchModal({
               setSelectedSeedId(detailCrop.seedId);
               setSelectedMutantIdx(0);
               setDetailSeed(null);
-              setTab('radiant');
+              changeTab('radiant');
             }} />
         </div> : <>
           {tab === 'handbook' && (
@@ -2141,7 +2150,7 @@ export function CropWorkbenchModal({
               setSelectedSeedId(detailCrop.seedId);
               setSelectedMutantIdx(0);
               setDetailSeed(null);
-              setTab('radiant');
+              changeTab('radiant');
             }}
           />
         </DialogFrame>

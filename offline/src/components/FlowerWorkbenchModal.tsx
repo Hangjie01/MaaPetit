@@ -49,6 +49,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, ty
 import { useTranslation } from 'react-i18next';
 import { uiLanguage } from '@/i18n';
 import { useSaveWorkbenchProgress } from '@/hooks/useSaveWorkbenchProgress';
+import { usePinyinEngineReady } from '@/hooks/usePinyinEngine';
 import { readStoredRaw } from '@/lib/storage';
 import { FlowerOptimizationSettings, FlowerOptimizationStatus, useFlowerOptimization } from './FlowerOptimization';
 import { HandbookBatchMarkButton } from './handbook/HandbookBatchMarkButton';
@@ -126,7 +127,8 @@ const GARDEN_SIZE_PRESETS = [
   { rows: 9, cols: 9, label: '9×9' },
 ] as const;
 
-type WorkbenchTab = 'recipes' | 'simulator' | 'dye';
+export type FlowerWorkbenchTab = 'recipes' | 'simulator' | 'dye';
+type WorkbenchTab = FlowerWorkbenchTab;
 type FlowerTarget = { family: FlowerFamilyId; color: FlowerColorId };
 
 /** 花系点选按这三类各占一行 */
@@ -138,6 +140,10 @@ interface FlowerWorkbenchModalProps {
   navigationBack?: () => void;
   variant?: 'modal' | 'page';
   backBanner?: ReactNode;
+  /** 页面模式下由路由指定的初始页签；不传时沿用本地记录（模拟器 / 图鉴）。 */
+  initialTab?: 'recipes' | 'simulator';
+  /** 页面模式下页签切换时通知外层（用于 hash 路由同步）；弹窗模式可省略。 */
+  onTabChange?: (tab: FlowerWorkbenchTab) => void;
   initialTarget?: (FlowerTarget & { openDetail?: boolean }) | null;
   jumpSeq?: number;
   onJumpToNeighbor?: (id: string) => void;
@@ -748,12 +754,15 @@ export function FlowerWorkbenchModal({
   navigationBack,
   variant = 'modal',
   backBanner,
+  initialTab,
+  onTabChange,
   initialTarget = null,
   jumpSeq,
   onJumpToNeighbor,
   onJumpToStarsea,
 }: FlowerWorkbenchModalProps) {
   const { t, i18n } = useTranslation();
+  usePinyinEngineReady();
   const isPage = variant === 'page';
   /** First seed shop or islet, translated; Chinese-only sources are hidden in other UI languages. */
   const flowerSourceLabel = (info: ReturnType<typeof getFlowerDetails>) => {
@@ -763,10 +772,11 @@ export function FlowerWorkbenchModal({
     return islet && flowerIsletName(islet, i18n.language);
   };
   const [initial] = useState(() => ({ ...loadFlowerPlan(), maxFlowerCount: loadMaxFlowerCount() }));
-  const [tab, setTab] = useState<WorkbenchTab>(initial.showSimulator ? 'simulator' : 'recipes');
+  const [tab, setTab] = useState<WorkbenchTab>(() => initialTab ?? (initial.showSimulator ? 'simulator' : 'recipes'));
   const openTab = (next: WorkbenchTab) => {
     setDetail(null);
     setTab(next);
+    onTabChange?.(next);
   };
   // 「下一步可直接杂交出的新花」默认收起，点进度条旁的按钮展开
   // 「能直接杂交出的新花」和「手头能配」两个列表，默认都收起，同时只展开一个
@@ -812,6 +822,12 @@ export function FlowerWorkbenchModal({
       setDetail(null);
     }
   }, [open, isPage, jumpSeq, initialTarget]);
+
+  // 页面模式：路由页签变化时同步内部页签（例如浏览器前进 / 后退）。
+  useEffect(() => {
+    if (!open || !isPage || jumpSeq !== undefined || !initialTab) return;
+    setTab((current) => (current === initialTab ? current : initialTab));
+  }, [open, isPage, jumpSeq, initialTab]);
 
   useModalFocusTrap({
     active: open && !isPage,
