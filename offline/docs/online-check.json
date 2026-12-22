@@ -18,7 +18,7 @@
     {
       "name": "预缓存写入",
       "ok": true,
-      "detail": "['xingdao-precache-dac56202977c']"
+      "detail": "['xingdao-precache-05b35804fcab']"
     },
     {
       "name": "manifest 解析到子路径",
@@ -43,12 +43,17 @@
     {
       "name": "线上源码与许可链接指向 tag",
       "ok": true,
-      "detail": "[['查看 AGPL-3.0 许可全文', 'https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.0/LICENSE'], ['对应源码入口', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0'], ['对应源码', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0'], ['AGPL-3.0-onl"
+      "detail": "[['查看 AGPL-3.0 许可全文', 'https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.1/LICENSE'], ['对应源码入口', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.1'], ['对应源码', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.1'], ['AGPL-3.0-onl"
     },
     {
       "name": "线上页脚四要素",
       "ok": true,
-      "detail": "星岛工坊 Offline v0.1.0 | · | 对应源码 | · | AGPL-3.0-only | · | 非官方工具，与游戏官方无关 | 衍生自 | MaaPetit | @87abfcf"
+      "detail": "星岛工坊 Offline v0.1.1 | · | 对应源码 | · | AGPL-3.0-only | · | 非官方工具，与游戏官方无关 | 衍生自 | MaaPetit | @87abfcf"
+    },
+    {
+      "name": "线上障碍点击标记与再点取消",
+      "ok": true,
+      "detail": "{'before': 'A1 粉月季 ×2 +0', 'mark': 'A1 障碍', 'cancel': 'A1 粉月季 ×2 +0'}"
     },
     {
       "name": "线上子路径断网硬刷新全路由可用",
@@ -69,8 +74,13 @@
       "name": "线上移动端无横向溢出且底部 Tab 正常",
       "ok": true,
       "detail": "{'w': [375, 375], 'nav': {'pos': 'static', 'text': '作物 · 堆肥 | 花朵杂交'}}"
+    },
+    {
+      "name": "线上移动端触屏轻点标记与再点取消障碍",
+      "ok": true,
+      "detail": "{'before': 'A3 粉月季 ×3 +0', 'mark': 'A3 障碍', 'cancel': 'A3 粉月季 ×3 +0'}"
     }
   ],
-  "passed": 14,
-  "total": 14
+  "passed": 16,
+  "total": 16
 }

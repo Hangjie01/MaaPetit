@@ -7,7 +7,7 @@
 | 版本 | Tag | 线上地址 | 部署方式 | 发布日期 | 状态 |
 |---|---|---|---|---|---|
 | 0.1.0 | `offline-v0.1.0` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`；首次通过 `workflow_dispatch --ref offline-v0.1.0` 触发） | 2026-12-22 | 已上线（线上复核 14/14 ✅） |
-| 0.1.1 | `offline-v0.1.1` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`，推送 tag 触发） | 2026-12-22 | 已上线（修复真机反馈；线上复核 14/14 ✅） |
+| 0.1.1 | `offline-v0.1.1` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`，推送 tag 自动触发） | 2026-12-22 | 已上线（修复真机反馈；线上复核 16/16 ✅） |
 
 ## v0.1.0（2026-12-22）
 
@@ -51,3 +51,15 @@
   - 子路径下断网硬刷新 `/` 及 `#/crop/radiant|fertilizer|market`、`#/flower/recipes|solver`、`#/about` 全部可用，断网「深度优化」正常输出诊断；控制台 0 错误；
   - 移动端 375px 无横向溢出、底部双 Tab 正常（`position: static`）。
 - **已知限制**：GitHub Pages 不支持自定义缓存头（`_headers` 被忽略）；`sw.js` 的更新检查仍会在导航时绕过 HTTP 缓存校验，必要时可切换 Cloudflare Pages（见 `deploy.md`）。
+
+## 部署复核（v0.1.1，2026-12-22）
+
+- **Tag / 提交**：`offline-v0.1.1`（annotated tag `ca8290b6…`）→ 提交 `49c5fc490f2db7658f0c89a5bced532b2caca779`。
+- **触发方式**：推送 `offline-v0.1.1` tag 自动触发（`push`，无需手动 dispatch）。
+- **成功运行**：run [`51042739378`](https://github.com/Hangjie01/MaaPetit/actions/runs/51042739378) —— 构建作业（`pnpm install --frozen-lockfile` → `check:deps` → `typecheck` → `test` 32 文件 / 292 用例 → `build` → `check:offline`）与部署作业（GitHub Pages）均成功。线上 `sw.js` 版本 `xingdao-precache-05b35804fcab`。
+- **线上复核**（Playwright Chromium，`docs/online-check.json`，**16/16 通过**）：
+  - 首页 / `sw.js` / `manifest.webmanifest` / 图标均 HTTP 200；落地 `#/crop/handbook`；SW 作用域与脚本均为 `/MaaPetit/` 子路径；
+  - 关于页与页脚显示 `v0.1.1`；「对应源码」「许可全文」指向 `offline-v0.1.1` 且 HTTP 200；
+  - **障碍点击切换（新增）**：桌面点击 A1 标记为 `A1 障碍`、再点恢复 `A1 粉月季 ×2 +0`；移动端 375px 触屏轻点同样可标记 / 取消；
+  - 子路径断网硬刷新根路径与 6 个路由可用、断网求解正常、0 控制台错误；移动端无横向溢出、底部双 Tab 正常。
+- **已知限制**：同 v0.1.0（GitHub Pages 不支持 `_headers` 自定义缓存头）。
