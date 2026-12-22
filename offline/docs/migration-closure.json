@@ -1,0 +1,1223 @@
+{
+  "generatedAt": "2026-12-22T06:54:16.588Z",
+  "baseCommit": "87abfcfe",
+  "clientRoot": "client",
+  "entries": [
+    "src/components/CropWorkbenchModal.tsx",
+    "src/components/FlowerWorkbenchModal.tsx"
+  ],
+  "summary": {
+    "keep": {
+      "files": 111,
+      "bytes": 3570012
+    },
+    "rewire": {
+      "files": 11,
+      "bytes": 396710
+    },
+    "drop": {
+      "files": 14,
+      "bytes": 126711
+    },
+    "rewrite": {
+      "files": 10,
+      "bytes": 0
+    }
+  },
+  "groups": {
+    "keep": [
+      {
+        "rel": "src/components/ConfirmDialog.tsx",
+        "size": 5067,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/handbook/HandbookBatchMarkButton.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/FlowerBreedingChart.tsx",
+        "size": 17560,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/FlowerColorChip.tsx",
+        "size": 1357,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/FlowerBreedingChart.tsx",
+          "src/components/FlowerOptimization.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/flowerGarden.css",
+        "size": 3183,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/FlowerInsights.tsx",
+        "size": 12983,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/FlowerOptimization.tsx",
+        "size": 13036,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/FlowerStock.tsx",
+        "size": 5223,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/FlowerInsights.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/handbook/CollectIcon.tsx",
+        "size": 1436,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/handbook/HandbookUI.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/handbook/FlowerHandbookDetail.tsx",
+        "size": 7379,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/handbook/HandbookBatchMarkButton.tsx",
+        "size": 4865,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/handbook/HandbookUI.tsx",
+        "size": 13346,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/components/handbook/FlowerHandbookDetail.tsx",
+          "src/features/flower-dye/DyeDetail.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/handbook/NeighborGiftSelect.tsx",
+        "size": 2633,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/DialogFrame.tsx",
+        "size": 8110,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/Disclosure.tsx",
+        "size": 1662,
+        "importers": [
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/components/handbook/HandbookUI.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/FloatingScroll.css",
+        "size": 1302,
+        "importers": [
+          "src/components/ui/FloatingScroll.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/FloatingScroll.tsx",
+        "size": 3669,
+        "importers": [
+          "src/components/ui/PageFrame.tsx",
+          "src/components/ui/DialogFrame.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/Modal.tsx",
+        "size": 4478,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/ui/WorkbenchModalShell.tsx",
+          "src/components/ui/DialogFrame.tsx",
+          "src/components/handbook/HandbookUI.tsx",
+          "src/components/ConfirmDialog.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/PageFrame.tsx",
+        "size": 3825,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/HandbookUI.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/SearchInput.tsx",
+        "size": 1748,
+        "importers": [
+          "src/components/handbook/HandbookUI.tsx",
+          "src/features/flower-dye/FlowerHairDye.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/Segmented.tsx",
+        "size": 4170,
+        "importers": [
+          "src/components/handbook/HandbookUI.tsx",
+          "src/features/flower-dye/FlowerHairDye.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/SelectDropdown.tsx",
+        "size": 21661,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/NeighborGiftSelect.tsx",
+          "src/components/ui/TabRail.tsx",
+          "src/components/ui/Segmented.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/Slider.tsx",
+        "size": 3393,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/StatusBadge.tsx",
+        "size": 2062,
+        "importers": [
+          "src/components/handbook/HandbookUI.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/tabRailScroll.ts",
+        "size": 1367,
+        "importers": [
+          "src/components/ui/TabRail.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/thumbnail.ts",
+        "size": 554,
+        "importers": [
+          "src/components/handbook/HandbookItemIcon.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/Tooltip.tsx",
+        "size": 3221,
+        "importers": [
+          "src/components/ui/SelectDropdown.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/useMenuNavigation.ts",
+        "size": 1450,
+        "importers": [
+          "src/components/ui/TabRail.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/ui/WorkbenchModalShell.tsx",
+        "size": 967,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/albumSetNames.json",
+        "size": 5052,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/creatures.json",
+        "size": 183827,
+        "importers": [
+          "src/utils/handbookCreatures.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/cropDetails.json",
+        "size": 12393,
+        "importers": [
+          "src/utils/handbookCrops.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/flowerDetails.json",
+        "size": 57837,
+        "importers": [
+          "src/utils/handbookFlowers.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/locales/en.json",
+        "size": 55125,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/locales/ja.json",
+        "size": 65549,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/locales/jaDescriptions.json",
+        "size": 162061,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/locales/ko.json",
+        "size": 57861,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/locales/koDescriptions.json",
+        "size": 148210,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/locales/zh-TW.json",
+        "size": 50962,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/neighborGiftTags.json",
+        "size": 75185,
+        "importers": [
+          "src/utils/handbookGiftTags.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/neighbors.json",
+        "size": 32891,
+        "importers": [
+          "src/utils/handbookNeighbors.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/starsea.json",
+        "size": 50055,
+        "importers": [
+          "src/utils/handbookStarsea.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/viDescriptions.json",
+        "size": 55831,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/data/handbook/viNames.json",
+        "size": 61891,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/DyeDetail.tsx",
+        "size": 870,
+        "importers": [
+          "src/features/flower-dye/index.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/DyeFlowerIcon.tsx",
+        "size": 878,
+        "importers": [
+          "src/features/flower-dye/DyeFlowerList.tsx",
+          "src/features/flower-dye/FlowerDyeMatrix.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/dyeFlowerList.css",
+        "size": 774,
+        "importers": [
+          "src/features/flower-dye/useDyeDisclosure.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/DyeFlowerList.tsx",
+        "size": 3772,
+        "importers": [
+          "src/features/flower-dye/FlowerHairDye.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/dyeLookup.ts",
+        "size": 2941,
+        "importers": [
+          "src/features/flower-dye/index.tsx",
+          "src/features/flower-dye/DyeDetail.tsx",
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/features/flower-dye/DyeSwatch.tsx",
+          "src/features/flower-dye/DyeFlowerList.tsx",
+          "src/features/flower-dye/FlowerDyeMatrix.tsx",
+          "src/features/flower-dye/DyeFlowerIcon.tsx",
+          "src/features/flower-dye/useDyeFrames.ts"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/DyeSwatch.tsx",
+        "size": 903,
+        "importers": [
+          "src/features/flower-dye/DyeDetail.tsx",
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/features/flower-dye/DyeFlowerList.tsx",
+          "src/features/flower-dye/FlowerDyeMatrix.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/flowerDyeMatrix.css",
+        "size": 3462,
+        "importers": [
+          "src/features/flower-dye/FlowerDyeMatrix.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/FlowerDyeMatrix.tsx",
+        "size": 9306,
+        "importers": [
+          "src/features/flower-dye/FlowerHairDye.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/flowerHairDye.json",
+        "size": 6462,
+        "importers": [
+          "src/features/flower-dye/dyeLookup.ts"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/FlowerHairDye.tsx",
+        "size": 8768,
+        "importers": [
+          "src/features/flower-dye/index.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/index.tsx",
+        "size": 1490,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/useDyeDisclosure.tsx",
+        "size": 1634,
+        "importers": [
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/features/flower-dye/DyeFlowerList.tsx"
+        ]
+      },
+      {
+        "rel": "src/features/flower-dye/useDyeFrames.ts",
+        "size": 3498,
+        "importers": [
+          "src/features/flower-dye/FlowerDyeMatrix.tsx"
+        ]
+      },
+      {
+        "rel": "src/hooks/useFlowerSolver.ts",
+        "size": 5071,
+        "importers": [
+          "src/components/FlowerOptimization.tsx"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/chrome/en-US.ts",
+        "size": 21427,
+        "importers": [
+          "src/i18n/locales/en-US.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/chrome/ja-JP.ts",
+        "size": 24980,
+        "importers": [
+          "src/i18n/locales/ja-JP.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/chrome/ko-KR.ts",
+        "size": 24211,
+        "importers": [
+          "src/i18n/locales/ko-KR.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/chrome/vi-VN.ts",
+        "size": 24617,
+        "importers": [
+          "src/i18n/locales/vi-VN.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/chrome/zh-CN.ts",
+        "size": 21586,
+        "importers": [
+          "src/i18n/locales/zh-CN.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/chrome/zh-TW.ts",
+        "size": 21640,
+        "importers": [
+          "src/i18n/locales/zh-TW.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/en-US.ts",
+        "size": 242245,
+        "importers": [
+          "src/i18n/index.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/ja-JP.ts",
+        "size": 295042,
+        "importers": [
+          "src/i18n/index.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/ko-KR.ts",
+        "size": 278167,
+        "importers": [
+          "src/i18n/index.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/notifications/en-US.ts",
+        "size": 21211,
+        "importers": [
+          "src/i18n/locales/en-US.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/notifications/ja-JP.ts",
+        "size": 25808,
+        "importers": [
+          "src/i18n/locales/ja-JP.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/notifications/ko-KR.ts",
+        "size": 23942,
+        "importers": [
+          "src/i18n/locales/ko-KR.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/notifications/vi-VN.ts",
+        "size": 22038,
+        "importers": [
+          "src/i18n/locales/vi-VN.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/notifications/zh-CN.ts",
+        "size": 20687,
+        "importers": [
+          "src/i18n/locales/zh-CN.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/notifications/zh-TW.ts",
+        "size": 20488,
+        "importers": [
+          "src/i18n/locales/zh-TW.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/vi-VN.ts",
+        "size": 270335,
+        "importers": [
+          "src/i18n/index.ts"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/zh-CN.ts",
+        "size": 238400,
+        "importers": [
+          "src/i18n/index.ts",
+          "src/components/FlowerStock.tsx"
+        ]
+      },
+      {
+        "rel": "src/i18n/locales/zh-TW.ts",
+        "size": 239228,
+        "importers": [
+          "src/i18n/index.ts"
+        ]
+      },
+      {
+        "rel": "src/services/flowerSolverWorker.ts",
+        "size": 5259,
+        "importers": [
+          "src/hooks/useFlowerSolver.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/controlMotion.ts",
+        "size": 3265,
+        "importers": [
+          "src/components/ui/DialogFrame.tsx",
+          "src/components/ui/SelectDropdown.tsx",
+          "src/utils/dialogMotion.ts",
+          "src/features/flower-dye/useDyeDisclosure.tsx",
+          "src/features/flower-dye/useDyeFrames.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/cropPlantingData.ts",
+        "size": 53937,
+        "importers": [
+          "src/utils/cropPlanting.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/cropPlantingLocales.ts",
+        "size": 16760,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/utils/cropPlanting.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/dialogMotion.ts",
+        "size": 7648,
+        "importers": [
+          "src/components/ui/Modal.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/fishRarity.ts",
+        "size": 10012,
+        "importers": [
+          "src/utils/handbookCreatures.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerAnneal.ts",
+        "size": 15182,
+        "importers": [
+          "src/utils/flowerCandidates.ts",
+          "src/utils/flowerSolver.ts",
+          "src/utils/flowerSearch.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerBoard.ts",
+        "size": 7144,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/FlowerInsights.tsx",
+          "src/components/FlowerStock.tsx",
+          "src/utils/flowerJournal.ts",
+          "src/utils/handbookFlowers.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerCandidates.ts",
+        "size": 10969,
+        "importers": [
+          "src/components/FlowerOptimization.tsx",
+          "src/utils/flowerTimeBudget.ts",
+          "src/utils/flowerSearch.ts",
+          "src/utils/flowerRepair.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerExact.ts",
+        "size": 12214,
+        "importers": [
+          "src/utils/flowerSolver.ts",
+          "src/utils/flowerSearch.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerGardenView.ts",
+        "size": 1027,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerHybrid.ts",
+        "size": 131203,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/utils/flowerLabels.ts",
+          "src/components/FlowerInsights.tsx",
+          "src/components/FlowerStock.tsx",
+          "src/utils/flowerJournal.ts",
+          "src/features/flower-dye/index.tsx",
+          "src/components/handbook/FlowerHandbookDetail.tsx",
+          "src/components/FlowerBreedingChart.tsx",
+          "src/components/FlowerColorChip.tsx",
+          "src/utils/handbookFlowers.ts",
+          "src/utils/flowerBoard.ts",
+          "src/utils/flowerPlan.ts",
+          "src/components/FlowerOptimization.tsx",
+          "src/utils/handbookNeighborGifts.ts",
+          "src/utils/cropPlantingData.ts",
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/hooks/useFlowerSolver.ts",
+          "src/utils/flowerCandidates.ts",
+          "src/utils/flowerSolver.ts",
+          "src/utils/flowerTimeBudget.ts",
+          "src/services/flowerSolverWorker.ts",
+          "src/utils/flowerSearch.ts",
+          "src/utils/flowerAnneal.ts",
+          "src/utils/flowerExact.ts",
+          "src/features/flower-dye/DyeFlowerIcon.tsx",
+          "src/workers/flowerSolver.worker.ts",
+          "src/utils/flowerPatterns.ts",
+          "src/utils/flowerRepair.ts",
+          "src/utils/flowerRowBound.ts",
+          "src/utils/flowerIncremental.ts",
+          "src/utils/flowerNeighborhood.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerIncremental.ts",
+        "size": 8840,
+        "importers": [
+          "src/utils/flowerAnneal.ts",
+          "src/utils/flowerRepair.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerJournal.ts",
+        "size": 8385,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/FlowerInsights.tsx",
+          "src/components/FlowerStock.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerLabels.ts",
+        "size": 11070,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/FlowerInsights.tsx",
+          "src/components/FlowerStock.tsx",
+          "src/components/handbook/FlowerHandbookDetail.tsx",
+          "src/components/FlowerBreedingChart.tsx",
+          "src/components/FlowerColorChip.tsx",
+          "src/utils/flowerBoard.ts",
+          "src/components/FlowerOptimization.tsx",
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/features/flower-dye/DyeFlowerList.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerNeighborhood.ts",
+        "size": 2973,
+        "importers": [
+          "src/utils/flowerAnneal.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerPatterns.ts",
+        "size": 6850,
+        "importers": [
+          "src/utils/flowerSearch.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerPlan.ts",
+        "size": 10100,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerRepair.ts",
+        "size": 4421,
+        "importers": [
+          "src/utils/flowerSearch.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerRowBound.ts",
+        "size": 5141,
+        "importers": [
+          "src/utils/flowerSearch.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerSearch.ts",
+        "size": 15881,
+        "importers": [
+          "src/hooks/useFlowerSolver.ts",
+          "src/services/flowerSolverWorker.ts",
+          "src/workers/flowerSolver.worker.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerSolver.ts",
+        "size": 11960,
+        "importers": [
+          "src/components/FlowerOptimization.tsx",
+          "src/hooks/useFlowerSolver.ts",
+          "src/utils/flowerCandidates.ts",
+          "src/utils/flowerSearch.ts",
+          "src/workers/flowerSolver.worker.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerTimeBudget.ts",
+        "size": 1103,
+        "importers": [
+          "src/components/FlowerOptimization.tsx",
+          "src/hooks/useFlowerSolver.ts",
+          "src/services/flowerSolverWorker.ts",
+          "src/utils/flowerSearch.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/flowerYield.ts",
+        "size": 37769,
+        "importers": [
+          "src/utils/flowerHybrid.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbook.ts",
+        "size": 8675,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/utils/cropPlanting.ts",
+          "src/utils/flowerLabels.ts",
+          "src/components/handbook/FlowerHandbookDetail.tsx",
+          "src/utils/handbookFlowers.ts",
+          "src/components/handbook/NeighborGiftSelect.tsx",
+          "src/utils/handbookNeighbors.ts",
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/utils/handbookStarsea.ts",
+          "src/utils/handbookCreatures.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookCreatures.ts",
+        "size": 9278,
+        "importers": [
+          "src/utils/handbookNeighborGifts.ts",
+          "src/utils/handbookStarsea.ts",
+          "src/utils/handbookGiftTags.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookFlowers.ts",
+        "size": 4762,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/components/FlowerInsights.tsx",
+          "src/components/FlowerStock.tsx",
+          "src/components/handbook/FlowerHandbookDetail.tsx",
+          "src/components/FlowerBreedingChart.tsx",
+          "src/utils/flowerPlan.ts",
+          "src/utils/handbookNeighborGifts.ts",
+          "src/features/flower-dye/FlowerHairDye.tsx",
+          "src/features/flower-dye/dyeLookup.ts",
+          "src/utils/handbookGiftTags.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookNeighborGifts.ts",
+        "size": 2265,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookNeighbors.ts",
+        "size": 1970,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/FlowerHandbookDetail.tsx",
+          "src/components/handbook/NeighborGiftSelect.tsx",
+          "src/utils/handbookNeighborGifts.ts",
+          "src/utils/handbookGiftTags.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookStarsea.ts",
+        "size": 3370,
+        "importers": [
+          "src/utils/handbookFlowers.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/interfaceMotion.ts",
+        "size": 9267,
+        "importers": [
+          "src/components/ui/SelectionIndicator.tsx",
+          "src/features/flower-dye/useDyeFrames.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/neighborGifts.ts",
+        "size": 1974,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/NeighborGiftSelect.tsx",
+          "src/utils/handbookNeighborGifts.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/pinyinSearch.ts",
+        "size": 5276,
+        "importers": [
+          "src/utils/handbook.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/tabBarWheelScroll.ts",
+        "size": 5081,
+        "importers": [
+          "src/components/ui/TabRail.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/textTooltip.ts",
+        "size": 5034,
+        "importers": [
+          "src/components/ui/Slider.tsx",
+          "src/components/ui/Tooltip.tsx"
+        ]
+      },
+      {
+        "rel": "src/workers/flowerSolver.worker.ts",
+        "size": 1629,
+        "importers": [
+          "src/services/flowerSolverWorker.ts",
+          "src/services/flowerSolverWorker.ts"
+        ]
+      }
+    ],
+    "rewire": [
+      {
+        "rel": "src/components/CropWorkbenchModal.tsx",
+        "size": 108882,
+        "importers": [],
+        "note": "整个工作台改为整页容器 CropPage；移除自动同步与全局 store 依赖"
+      },
+      {
+        "rel": "src/components/FlowerWorkbenchModal.tsx",
+        "size": 169975,
+        "importers": [],
+        "note": "整个工作台改为整页容器 FlowerPage；剥离自动读取 / 自动摆阵 / 图鉴同步"
+      },
+      {
+        "rel": "src/components/handbook/CropHandbookDetail.tsx",
+        "size": 15506,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx"
+        ],
+        "note": "删除“可以做的菜”料理联动（Q4 默认）"
+      },
+      {
+        "rel": "src/components/handbook/HandbookItemIcon.tsx",
+        "size": 2162,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/components/handbook/HandbookUI.tsx",
+          "src/features/flower-dye/DyeFlowerIcon.tsx"
+        ],
+        "note": "图标来源从远程图片改为本地程序生成 glyph，保留组件 API"
+      },
+      {
+        "rel": "src/components/ui/SelectionIndicator.tsx",
+        "size": 9326,
+        "importers": [
+          "src/components/ui/TabRail.tsx",
+          "src/components/ui/Segmented.tsx"
+        ],
+        "note": "仅一处依赖 appStore 的动效开关"
+      },
+      {
+        "rel": "src/components/ui/TabRail.tsx",
+        "size": 36639,
+        "importers": [
+          "src/components/ui/PageFrame.tsx"
+        ],
+        "note": "仅一处依赖 appStore 的动效开关"
+      },
+      {
+        "rel": "src/hooks/useSaveWorkbenchProgress.ts",
+        "size": 2625,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/FlowerInsights.tsx",
+          "src/components/FlowerOptimization.tsx"
+        ],
+        "note": "直写 localStorage 的键与 schema 需统一到 `lib/storage`，以支持导入导出 / 清除"
+      },
+      {
+        "rel": "src/i18n/index.ts",
+        "size": 5048,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/utils/handbook.ts",
+          "src/utils/cropPlanting.ts",
+          "src/utils/flowerLabels.ts",
+          "src/utils/handbookFlowers.ts",
+          "src/components/handbook/NeighborGiftSelect.tsx",
+          "src/utils/handbookCreatures.ts",
+          "src/utils/fishRarity.ts"
+        ],
+        "note": "只保留 zh-CN 单语言；去掉 6 语言资源与浏览器语言探测"
+      },
+      {
+        "rel": "src/utils/cropPlanting.ts",
+        "size": 41557,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/utils/cropPlantingLocales.ts"
+        ],
+        "note": "保留计算逻辑；语言层裁剪到 zh-CN 后需核对多语言分支（D2 逐行确认）"
+      },
+      {
+        "rel": "src/utils/handbookCrops.ts",
+        "size": 1275,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/handbook/CropHandbookDetail.tsx"
+        ],
+        "note": "只保留作物图鉴数据，去掉料理反查"
+      },
+      {
+        "rel": "src/utils/handbookGiftTags.ts",
+        "size": 3715,
+        "importers": [
+          "src/utils/handbookNeighborGifts.ts"
+        ],
+        "note": "友邻礼物标签的菜品分支依赖料理数据；需改为仅保留本地花 / 鱼 / 赶海与 wiki 清单"
+      }
+    ],
+    "drop": [
+      {
+        "rel": "src/components/aggregator/aggregatorIcons.ts",
+        "size": 7888,
+        "importers": [
+          "src/components/handbook/HandbookItemIcon.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/FlowerPlacementPanel.tsx",
+        "size": 9816,
+        "importers": [
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/components/handbook/AlbumControls.tsx",
+        "size": 17656,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/FlowerWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/stores/accountStateStore.ts",
+        "size": 9911,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx"
+        ]
+      },
+      {
+        "rel": "src/stores/appStore.ts",
+        "size": 1817,
+        "importers": [
+          "src/components/CropWorkbenchModal.tsx",
+          "src/components/ui/TabRail.tsx",
+          "src/components/ui/SelectionIndicator.tsx"
+        ]
+      },
+      {
+        "rel": "src/stores/cuisineRecordStore.ts",
+        "size": 14838,
+        "importers": [
+          "src/components/handbook/CropHandbookDetail.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/cuisineOwnedRecipes.ts",
+        "size": 2886,
+        "importers": [
+          "src/components/handbook/CropHandbookDetail.tsx"
+        ]
+      },
+      {
+        "rel": "src/utils/cuisineRecipes.ts",
+        "size": 21614,
+        "importers": [
+          "src/components/handbook/CropHandbookDetail.tsx",
+          "src/utils/handbookCrops.ts",
+          "src/utils/handbookGiftTags.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookCooking.ts",
+        "size": 4154,
+        "importers": [
+          "src/utils/handbookCrops.ts"
+        ]
+      },
+      {
+        "rel": "src/utils/handbookIcons.ts",
+        "size": 1522,
+        "importers": [
+          "src/components/handbook/HandbookItemIcon.tsx"
+        ]
+      },
+      {
+        "rel": "src/services/workbenchTask.ts",
+        "size": 7509,
+        "importers": [],
+        "note": "桌面端服务（Tauri invoke / 后端连接 / 自动化任务），离线版不迁",
+        "unreachable": true
+      },
+      {
+        "rel": "src/services/flowerPlacementProgress.ts",
+        "size": 1696,
+        "importers": [],
+        "note": "桌面端服务（Tauri invoke / 后端连接 / 自动化任务），离线版不迁",
+        "unreachable": true
+      },
+      {
+        "rel": "src/services/albumService.ts",
+        "size": 20790,
+        "importers": [],
+        "note": "桌面端服务（Tauri invoke / 后端连接 / 自动化任务），离线版不迁",
+        "unreachable": true
+      },
+      {
+        "rel": "src/services/cuisineRecordService.ts",
+        "size": 4614,
+        "importers": [],
+        "note": "桌面端服务（Tauri invoke / 后端连接 / 自动化任务），离线版不迁",
+        "unreachable": true
+      }
+    ]
+  },
+  "rewrite": [
+    {
+      "file": "src/lib/storage.ts",
+      "duty": "统一 localStorage 前缀、schemaVersion、读写 / 配额异常降级 / 导出导入 / 清除",
+      "status": "D2"
+    },
+    {
+      "file": "src/lib/settings.ts",
+      "duty": "本地设置（时区服默认 cn、主题、动效开关），zustand 实现，替代 appStore 的局部字段",
+      "status": "D2"
+    },
+    {
+      "file": "src/lib/marketWindow.ts",
+      "duty": "纯函数：本地时间 + 时区服 → 当前菜市时段 / 下一时段 / 倒计时（从 accountStateStore 抽出）",
+      "status": "D2"
+    },
+    {
+      "file": "src/components/LocalItemGlyph.tsx",
+      "duty": "名称哈希 → 稳定色相 + 缩写文字的内联 SVG，替代远程图标",
+      "status": "D2"
+    },
+    {
+      "file": "src/lib/router.ts",
+      "duty": "hash ↔ 页面 / 页签双向映射，未知路由回退；从弹窗状态改为路由状态",
+      "status": "D3"
+    },
+    {
+      "file": "src/pages/CropPage.tsx",
+      "duty": "承接 CropWorkbenchModal 的整页容器（移动端底部导航 / 页签）",
+      "status": "D3"
+    },
+    {
+      "file": "src/pages/FlowerPage.tsx",
+      "duty": "承接 FlowerWorkbenchModal 的整页容器",
+      "status": "D3"
+    },
+    {
+      "file": "src/App.tsx + src/main.tsx",
+      "duty": "应用壳：导航、懒加载、页脚、Service Worker 注册、错误边界",
+      "status": "D1 骨架 / D3 成形"
+    },
+    {
+      "file": "src/pages/AboutPage.tsx",
+      "duty": "版本、AGPL 许可、来源声明、数据管理（导入 / 导出 / 清除）",
+      "status": "D4"
+    },
+    {
+      "file": "src/sw.ts（或 vite-plugin-pwa）",
+      "duty": "预缓存、更新提示、离线回退",
+      "status": "D4"
+    }
+  ],
+  "keptExternals": [
+    "@floating-ui/dom",
+    "@radix-ui/react-tooltip",
+    "clsx",
+    "i18next",
+    "lucide-react",
+    "pinyin-pro",
+    "react",
+    "react-dom",
+    "react-i18next",
+    "sonner"
+  ]
+}
