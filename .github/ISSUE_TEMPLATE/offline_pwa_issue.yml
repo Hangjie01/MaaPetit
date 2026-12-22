@@ -1,0 +1,54 @@
+name: "离线版 · 离线 / 安装 / 更新问题"
+description: "PWA 离线打开、安装到桌面、版本更新或缓存相关问题"
+title: "[离线问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        离线功能依赖浏览器的 Service Worker 与本地缓存。提交前可先确认：
+        页面至少完整加载过一次（看到工具界面），且没有使用清理缓存的隐私模式。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "问题类型"
+      options:
+        - 断网后刷新打不开 / 出现浏览器离线错误页
+        - 无法安装或添加到主屏幕
+        - 提示有新版本但点击刷新后仍旧版本
+        - 清缓存 / 换设备后数据丢失
+        - 其他离线相关问题
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: "浏览器与版本"
+      placeholder: "例如：Chrome 131 / iOS Safari 17"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: "设备与系统"
+      placeholder: "例如：Android 14 手机 / macOS 15 桌面"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤"
+      description: "首次打开是否已等页面加载完成？是否装成 PWA？断网是何时切换的？"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "实际结果与报错信息"
+      description: "如有控制台 / Network 信息或截图可一并说明"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "工具版本"
+      placeholder: "可在「关于」页或页脚查看"

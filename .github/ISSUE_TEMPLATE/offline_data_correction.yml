@@ -1,0 +1,55 @@
+name: "离线版 · 数据纠错"
+description: "图鉴、堆肥、菜市、花朵配方等内嵌数据有误或与游戏内不一致"
+title: "[数据纠错] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮忙校对数据。星岛工坊 Offline 是非官方离线工具，数据随包发布，不连接游戏。
+        请尽量给出可核对的信息来源（游戏内截图、版本号或 wiki 页面），方便复核。
+  - type: dropdown
+    id: category
+    attributes:
+      label: "数据类别"
+      options:
+        - 作物图鉴 / 成长与解锁
+        - 焕彩果王 / 诱变条件
+        - 肥料桶 / 堆肥配比
+        - 今日菜市 / 时段价格
+        - 花朵图鉴 / 花色与数量
+        - 花朵配方 / 杂交结果
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: "涉及条目"
+      description: "作物 / 果王 / 肥料 / 花朵 / 配方名称，或页面路径"
+      placeholder: "例如：黄瓜 · 焕彩果王 或 #/flower/recipes"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "当前显示的数据"
+      description: "工具里现在显示的内容（可附截图文字）"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "正确 / 期望的数据"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "依据或来源"
+      description: "游戏版本、截图说明或公开资料链接；无来源也可先提交"
+  - type: input
+    id: version
+    attributes:
+      label: "工具版本与应用内数据版本"
+      description: "可在「关于」页的版本信息中查看"
+      placeholder: "例如：v0.1.0"
