@@ -42,6 +42,8 @@ describe('Service Worker 生成器（FR-31 / NFR-06）', () => {
       'icons/icon.svg': '<svg/>',
       '.DS_Store': 'x',
       'sw.js': 'old',
+      '_headers': '/assets/*\n  Cache-Control: immutable',
+      '_redirects': '/* /index.html 200',
     });
     expect(collectPrecacheFiles(dist)).toEqual([
       'assets/app.css',

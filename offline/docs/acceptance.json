@@ -1,0 +1,513 @@
+{
+  "checks": {
+    "01 壳与路由": [
+      {
+        "name": "冷启动进入默认工具",
+        "ok": true,
+        "detail": "#/crop/handbook"
+      },
+      {
+        "name": "默认页渲染作物图鉴",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "切到阵型页签并更新 hash",
+        "ok": true,
+        "detail": "#/crop/radiant"
+      },
+      {
+        "name": "刷新后停在阵型页签",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "肥料桶页签 hash",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "今日菜市页签 hash",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "切到花朵工具",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "切到排阵页签",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "刷新后停在排阵页签",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "进入关于页",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "刷新后停在关于页",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "02 作物图鉴": [
+      {
+        "name": "拼音搜索 huanggua 命中黄瓜",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "中文搜索番茄命中且过滤其他",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "勾选已拥有后统计变化",
+        "ok": true,
+        "detail": "['果实图鉴 1 / 153（1%）']"
+      },
+      {
+        "name": "已收集筛选只剩小麦",
+        "ok": true,
+        "detail": "['已收集 1', '各形态', '种植等级 Lv.6', '清空全部果实图鉴', '小麦', '小麦']"
+      },
+      {
+        "name": "详情弹窗打开",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "详情含培育流程与种植资料",
+        "ok": true,
+        "detail": " 4 格 · Lv.6 为玩家资料参考\n\n培育说明与其他结果\n种植资料\n番茄\n番茄种子 · Tomato Seeds\n\n格连商店 · 2 碎钱\n\n首次生长 2 阶段 · 收获 3 轮 · 每轮最多 3 果实\n\n生长阶段数与实际天数分别计算。"
+      },
+      {
+        "name": "详情无“可以做的菜”",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Esc 关闭详情弹窗",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "刷新后收集标记保留",
+        "ok": true,
+        "detail": "['果实图鉴 2 / 153（1%）']"
+      }
+    ],
+    "03 果王与保底": [
+      {
+        "name": "切换到小麦作物",
+        "ok": true,
+        "detail": "['小麦 · 单日单熟（1 茬） · 基础 12 / 果王 150 / 稀有材质 270 碎钱']"
+      },
+      {
+        "name": "4 种诱变条件与 4 个模拟诱变",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "5 档保底表齐全",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "17 种作物均可切换且各 4 张果王卡",
+        "ok": true,
+        "detail": "{'unique_total': 68, 'failed': []}"
+      },
+      {
+        "name": "模拟诱变后触发加成",
+        "ok": true,
+        "detail": "['4/4 已触发加成']"
+      },
+      {
+        "name": "收集标记刷新后保留",
+        "ok": true,
+        "detail": "['果实图鉴 1 / 153（1%）']"
+      }
+    ],
+    "04 肥料桶": [
+      {
+        "name": "初始自动给出配比结果",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "清空后原料归零",
+        "ok": true,
+        "detail": "['已放 0 / 50']"
+      },
+      {
+        "name": "手动增加 5 个原料",
+        "ok": true,
+        "detail": "['已放 5 / 50']"
+      },
+      {
+        "name": "N-P-K 配比 / 分值与预计产出变化",
+        "ok": true,
+        "detail": "('0', '15')"
+      },
+      {
+        "name": "可减少原料数量",
+        "ok": true,
+        "detail": "['已放 4 / 50']"
+      },
+      {
+        "name": "再次清空归零",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "刷新恢复初始库存样例",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "05 今日菜市": [
+      {
+        "name": "显示当前时段与倒计时",
+        "ok": true,
+        "detail": "['当前菜市窗口：午市', '距 20:00 晚市 3时15分']"
+      },
+      {
+        "name": "默认国服 UTC+8",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "切换美服后时段与倒计时变化",
+        "ok": true,
+        "detail": "{'cn': ('午市', '距 20:00 晚市 3时15分'), 'us': ('晚市', '距 06:00 早市 2时15分')}"
+      },
+      {
+        "name": "刷新后时区服设置保留",
+        "ok": true,
+        "detail": "{'before': ('晚市', '距 06:00 早市 2时15分'), 'after': ('晚市', '距 06:00 早市 2时15分')}"
+      }
+    ],
+    "06 花朵图鉴与数量": [
+      {
+        "name": "14 花系切换按钮",
+        "ok": true,
+        "detail": "{'count': 14}"
+      },
+      {
+        "name": "切换到赛季限定花系",
+        "ok": true,
+        "detail": "['当前花系「冰凌花」：已收集 3 / 7']"
+      },
+      {
+        "name": "切回月季花系",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "点击数量出现输入框",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "手填数量 5 生效",
+        "ok": true,
+        "detail": "×5"
+      },
+      {
+        "name": "清空数量归零",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "全选本花系",
+        "ok": true,
+        "detail": "['已收集 6 / 6']"
+      },
+      {
+        "name": "重置为仅基础色",
+        "ok": true,
+        "detail": "['已收集 3 / 6']"
+      },
+      {
+        "name": "刷新后数量与收集状态保留",
+        "ok": true,
+        "detail": "{'qty': '×5', 'collect': ['已收集 4 / 6']}"
+      },
+      {
+        "name": "花朵图鉴无“读取 / 扫描 / 自动”字样或按钮",
+        "ok": true,
+        "detail": "[]"
+      }
+    ],
+    "07 排阵求解": [
+      {
+        "name": "渲染网格与诊断结果",
+        "ok": true,
+        "detail": "{'cells': 121, 'target': '356', 'byproduct': '0', 'occ': '已种 / 有效空位\\n\\n80 / 42', 'exp': '16.78'}"
+      },
+      {
+        "name": "深度优化可启动且可取消/完成",
+        "ok": true,
+        "detail": "{'cancel_seen': True}"
+      },
+      {
+        "name": "进入自由圈定微调并出现画笔",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "手动改一格后标记为已微调",
+        "ok": true,
+        "detail": "{'cell': 'E2', 'before': 'E2 粉月季 ×3 +0', 'after': 'E2 空位'}"
+      },
+      {
+        "name": "手动擦除一格后目标判定合理下降",
+        "ok": true,
+        "detail": "{'base_target': 356, 'pre_target': 356, 'edited_target': 350, 'label_before': 'E2 粉月季 ×3 +0', 'label_after': 'E2 空位'}"
+      }
+    ],
+    "10 数据管理": [
+      {
+        "name": "关于页展示本机数据摘要",
+        "ok": true,
+        "detail": "数据管理（仅保存在本机） |  | 库存、图鉴勾选、排阵方案、日志与设置都只保存在当前浏览器中，不会上传到任何服务器。 清理浏览器数据、更换设备或浏览器前，建议先导出备份。 |  | 当前本机已保存 6 项数据，约 2.4 KB。 包含：界面设置、花朵图鉴标记、花朵库存、上次使用的工具、作物图鉴收集、花朵排阵方案。 |"
+      },
+      {
+        "name": "导出 JSON 文件有效",
+        "ok": true,
+        "detail": "{'file': 'xingdao-offline-backup-20261222-1646.json', 'entries': 6, 'keys': ['last-tool-v1', 'maapetit-crop-owned-v1', 'maapetit-flower-inventory-v1', 'maapetit-flower-owned-v1', 'maapetit-flower-plan-v1', 'settings-v1']}"
+      },
+      {
+        "name": "清除后 xingdao 命名空间为空",
+        "ok": true,
+        "detail": "[]"
+      },
+      {
+        "name": "清除后卡片显示无数据",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "导入弹窗含合并 / 覆盖选项",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "覆盖导入后数据与导出前一致",
+        "ok": true,
+        "detail": "{'restored_count': 6, 'before_count': 6}"
+      },
+      {
+        "name": "非法备份给出具体原因",
+        "ok": true,
+        "detail": "['无法导入：不是星岛工坊的备份文件']"
+      },
+      {
+        "name": "非法导入未弹出确认且未破坏现有数据",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "12 合规可见": [
+      {
+        "name": "页脚四要素齐全",
+        "ok": true,
+        "detail": "星岛工坊 Offline v0.1.0 | · | 对应源码 | · | AGPL-3.0-only | · | 非官方工具，与游戏官方无关 | 衍生自 | MaaPetit | @87abfcf"
+      },
+      {
+        "name": "关于页版本 / 上游 commit / 许可证",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "关于页与页脚对应源码指向 tag",
+        "ok": true,
+        "detail": "[['对应源码入口', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0'], ['对应源码', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0']]"
+      },
+      {
+        "name": "许可全文链接正确",
+        "ok": true,
+        "detail": "[['查看 AGPL-3.0 许可全文', 'https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.0/LICENSE'], ['AGPL-3.0-only', 'https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.0/LICENSE']]"
+      },
+      {
+        "name": "非官方与能力边界声明可见",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "第三方来源与以游戏内为准",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Issues 反馈入口",
+        "ok": true,
+        "detail": "[['GitHub Issues', 'https://github.com/Hangjie01/MaaPetit/issues/new/choose']]"
+      }
+    ],
+    "09 净化检查": [
+      {
+        "name": "全程无外发请求 / 无远程资源",
+        "ok": true,
+        "detail": "{'total_requests': 102, 'external': []}"
+      },
+      {
+        "name": "全站无自动化入口 / 话术 / 料理分区",
+        "ok": true,
+        "detail": "{}"
+      },
+      {
+        "name": "页脚常驻可见",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "08 断网": [
+      {
+        "name": "SW 已接管并写入预缓存",
+        "ok": true,
+        "detail": "['xingdao-precache-ffcf08195a45']"
+      },
+      {
+        "name": "断网硬刷新全部路由可用",
+        "ok": true,
+        "detail": "{'/': True, '#/crop/handbook': True, '#/crop/radiant': True, '#/crop/fertilizer': True, '#/crop/market': True, '#/flower/recipes': True, '#/flower/solver': True, '#/about': True}"
+      },
+      {
+        "name": "断网下求解器可用",
+        "ok": true,
+        "detail": "True"
+      },
+      {
+        "name": "断网再次刷新仍可用",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "断网流程无外发请求",
+        "ok": true,
+        "detail": "[]"
+      }
+    ],
+    "11 手机适配": [
+      {
+        "name": "移动端首访进入作物工具",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "全部路由 375px 无横向溢出",
+        "ok": true,
+        "detail": "{'#/crop/handbook': [375, 375], '#/crop/radiant': [375, 375], '#/crop/fertilizer': [375, 375], '#/crop/market': [375, 375], '#/flower/recipes': [375, 375], '#/flower/solver': [375, 375], '#/about': [375, 375]}"
+      },
+      {
+        "name": "底部双 Tab 可见且在文档流内",
+        "ok": true,
+        "detail": "{'visible': True, 'position': 'static', 'top': 759, 'bottom': 812, 'height': 53, 'links': ['作物 · 堆肥', '花朵杂交']}"
+      },
+      {
+        "name": "点击底部 Tab 切到花朵工具",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "触控切换花系可用",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "触控编辑数量可用",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "编辑数量后无横向溢出",
+        "ok": true,
+        "detail": "[375, 375]"
+      },
+      {
+        "name": "触控点选求解器格子查看诊断",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "求解器页面无横向溢出",
+        "ok": true,
+        "detail": "[375, 375]"
+      },
+      {
+        "name": "移动端页脚与关于页可见",
+        "ok": true,
+        "detail": "{'visible': True, 'text': 'v0.1.0 · 对应源码 · AGPL-3.0-only · 非官方', 'bottom': 759}"
+      },
+      {
+        "name": "关于页无横向溢出",
+        "ok": true,
+        "detail": "[375, 375]"
+      }
+    ]
+  },
+  "requests": {
+    "total": 153,
+    "external": []
+  },
+  "errors": [],
+  "summary": {
+    "01 壳与路由": {
+      "passed": 11,
+      "total": 11
+    },
+    "02 作物图鉴": {
+      "passed": 9,
+      "total": 9
+    },
+    "03 果王与保底": {
+      "passed": 6,
+      "total": 6
+    },
+    "04 肥料桶": {
+      "passed": 7,
+      "total": 7
+    },
+    "05 今日菜市": {
+      "passed": 4,
+      "total": 4
+    },
+    "06 花朵图鉴与数量": {
+      "passed": 10,
+      "total": 10
+    },
+    "07 排阵求解": {
+      "passed": 5,
+      "total": 5
+    },
+    "10 数据管理": {
+      "passed": 8,
+      "total": 8
+    },
+    "12 合规可见": {
+      "passed": 7,
+      "total": 7
+    },
+    "09 净化检查": {
+      "passed": 3,
+      "total": 3
+    },
+    "08 断网": {
+      "passed": 5,
+      "total": 5
+    },
+    "11 手机适配": {
+      "passed": 11,
+      "total": 11
+    }
+  }
+}

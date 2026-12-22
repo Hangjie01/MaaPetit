@@ -13,7 +13,8 @@ describe('构建期应用元信息', () => {
     expect(UPSTREAM_COMMIT).toMatch(/^[0-9a-f]{7,40}$/);
     expect(SOURCE_URL).toContain(SOURCE_REPO_URL);
     expect(LICENSE_ID).toBe('AGPL-3.0-only');
-    expect(LICENSE_URL).toBe(`${SOURCE_REPO_URL}/blob/feature/offline-v1/LICENSE`);
+    expect(SOURCE_URL).toBe(`${SOURCE_REPO_URL}/tree/offline-v0.1.0`);
+    expect(LICENSE_URL).toBe(`${SOURCE_REPO_URL}/blob/offline-v0.1.0/LICENSE`);
     expect(UPSTREAM_REPO_URL).toBe('https://github.com/architect9331/MaaPetit');
   });
 

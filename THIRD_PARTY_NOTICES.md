@@ -1,5 +1,8 @@
 # 上游和第三方组件
 
+> **关于离线衍生版「星岛工坊 Offline」（`offline/`）**：离线版不包含下方绝大多数桌面端第三方组件（MaaFramework、ONNX 模型、嵌入式 Python、Tauri、上游图标与字体等）。离线版仅依赖 `offline/package.json` 中列出的 MIT / ISC 等宽松许可包（清单与许可见 [`offline/docs/dependencies.md`](offline/docs/dependencies.md)）；应用图标与物品 glyph 均为自绘 / 程序生成，不使用上游远程图标或官方美术；改系统字体栈，不打包字体包。以下内容仍适用于仓库中的上游 MaaPetit 原版及其历史。
+
+
 海岸巡逻自动赶海的两个 ONNX 模型由 [YbwElysia](https://github.com/YbwElysia) 训练，位于 `resource/model/beachcombing/`。赶海场景、标注类别与检测基准见 [Petit-Dataset 赶海子页面](https://github.com/YbwElysia/Petit-Dataset/blob/b3e24249113365f67865aaf22603b2b0b736afb9/docs/beachcombing.md)。
 
 - `beachcombing_det.onnx` 基于 [Ultralytics YOLOv8n](https://github.com/ultralytics/ultralytics) 的 15 类检测器，由 [full_yolov8n_960](https://github.com/YbwElysia/Petit-Dataset/tree/b3e24249113365f67865aaf22603b2b0b736afb9/models/full_yolov8n_960) 导出，使用 960 × 544 输入、FP16 卷积参数和 FP32 输入输出。模型元数据标注 [AGPL-3.0](https://www.ultralytics.com/license)。全图检测和局部复核共用这一份权重。

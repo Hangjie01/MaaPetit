@@ -1,3 +1,16 @@
+> **星岛工坊 Offline（离线衍生版 · `offline/`）**
+> 本仓库在 `offline/` 目录维护纯前端离线衍生版「星岛工坊 Offline」：仅保留作物·堆肥与花朵杂交两个规划工作台，提供 PWA 离线使用与本地数据导入 / 导出，**不包含任何自动化、桌面壳或联网能力**。
+>
+> - **基线**：基于 [architect9331/MaaPetit](https://github.com/architect9331/MaaPetit) commit `87abfcf`（v2.7.1-maapetit.35 系列）；保留上游完整 git 历史、版权声明与作者署名。
+> - **主要修改**：去除全部自动化与桌面端依赖（Tauri / MaaFramework / 外挂面板），改为独立 Web / PWA 应用；裁剪模块与语言包（仅简体中文）；替换为自绘图标与本地 glyph；新增本地存储、hash 路由、主题、PWA 预缓存、关于页与数据管理。
+> - **声明**：不连接游戏、不读取内存或存档、不模拟操作、不修改客户端；非官方工具，与米哈游及《星布谷地》开发、发行方无关。数据仅作规划参考，以游戏内为准。
+> - **入口**：使用与构建见 [`offline/README.md`](offline/README.md)；验收单 [`offline/docs/acceptance.md`](offline/docs/acceptance.md)；发布记录 [`offline/docs/releases.md`](offline/docs/releases.md)；改动声明 [`NOTICE`](NOTICE)；贡献与上游同步 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+> - **许可**：AGPL-3.0-only（见 [`LICENSE`](LICENSE)）；线上版本对应源码固定指向发布 tag。
+>
+> 下方为上游 MaaPetit 原有 README 内容（其自动化 / 桌面客户端说明仅属于上游原版，不适用于离线衍生版）。
+
+---
+
 <div align="center">
 
 <img src="resource/icon.png" alt="MaaPetit" width="220" height="220" />

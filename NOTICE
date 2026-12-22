@@ -1,0 +1,37 @@
+# NOTICE · 星岛工坊 Offline（离线衍生版）
+
+本仓库包含上游项目 **MaaPetit** 及其离线衍生版 **星岛工坊 Offline**（位于 `offline/` 目录）。
+
+## 上游与署名
+
+- 上游项目：[architect9331/MaaPetit](https://github.com/architect9331/MaaPetit)
+- 本衍生版基于上游 commit [`87abfcf`](https://github.com/architect9331/MaaPetit/commit/87abfcf)（v2.7.1-maapetit.35 系列）
+- 上游版权归 architect9331 及 MaaPetit 贡献者所有；本衍生版保留上游完整 git 历史、版权声明与作者署名。
+
+## 主要修改（离线衍生版）
+
+1. **去除全部自动化与桌面依赖**：不包含 Tauri、MaaFramework、窗口挂接、自动读取、自动摆阵、自动扫描、任务调度、快捷键、外挂/自动化面板及任何连接游戏、读取内存或存档、模拟操作、修改客户端的能力；改为独立 Web / PWA 应用。
+2. **范围裁剪**：仅保留「作物 · 堆肥」与「花朵杂交」两个离线规划工作台及其应用壳；料理、钓鱼、星海路线、相册、账号与云同步等模块不迁入。
+3. **替换图标与语言包**：不使用上游远程图标与官方美术，应用图标与物品 glyph 全部自绘 / 程序生成（`offline/public/icons/*`、`LocalItemGlyph`）；语言包裁剪为单语言简体中文（zh-CN）；不打包中文字体，改用系统字体栈。
+4. **新增离线能力与数据层**：本地存储封装（`xingdao:` 命名空间、导入导出与清除）、hash 路由、亮/暗/跟随系统主题、PWA manifest 与 Service Worker 预缓存及更新提示、关于页（版本、许可、数据来源、对应源码、反馈入口）。
+5. **工程与文档**：新建独立 Vite 工程 `offline/`、依赖体检 / 离线闸门 / SW 生成脚本、测试与验收文档。
+
+## 许可
+
+- 本仓库整体（含上游与离线衍生版）以 **AGPL-3.0-only** 发布，完整许可见根目录 [`LICENSE`](LICENSE)。衍生版不附加任何额外限制。
+- 依据 AGPL-3.0 第 13 条，线上部署版本对应的完整源码在关于页与页脚「对应源码」中指向发布 tag；版本映射见 [`offline/docs/releases.md`](offline/docs/releases.md)。
+- 离线版直接依赖的第三方包（MIT / ISC 等，与 AGPL 兼容）清单见 [`offline/docs/dependencies.md`](offline/docs/dependencies.md)；上游桌面端使用的其他第三方组件见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+
+## 数据与内容来源
+
+- 作物、果王、肥料、花朵与配方数据随包内嵌发布，主要来自上游 MaaPetit 的内嵌图鉴数据（AGPL-3.0-only）；部分标签与说明整理自公开社区资料与 BWIKI（CC BY-SA 4.0）。
+- 不解析游戏文件、不搬运游戏素材或 BWIKI 图片；《星布谷地》的名称及相关素材权利归其权利人所有。
+- 所有内容仅作规划参考，请以游戏内实际为准。
+
+## 非官方声明
+
+**星岛工坊 Offline 是玩家自制的非官方工具，与米哈游及《星布谷地》的开发、发行方没有任何关联或授权关系。** 本工具不连接游戏客户端、不读取内存或存档、不代替用户点击或操作游戏、不修改客户端文件。
+
+## 反馈
+
+数据纠错、功能建议或离线使用问题请通过 [GitHub Issues](https://github.com/Hangjie01/MaaPetit/issues/new/choose) 选择对应模板提交（数据纠错 / 功能建议 / 离线问题）。

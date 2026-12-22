@@ -1,0 +1,76 @@
+name: Offline Deploy (GitHub Pages)
+
+# 发布流水线（需求文档 8.5）：打 tag → install → check:deps → typecheck → test → build → check:offline → 部署
+# 线上版本与 tag 一一对应；回滚 = 重新部署上一个 tag。
+on:
+  push:
+    tags:
+      - 'offline-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: offline-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 校验并构建离线站点
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: offline
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.13.0
+          cache: pnpm
+          cache-dependency-path: offline/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Dependency check (G-04 / L-07)
+        run: pnpm check:deps
+
+      - name: Typecheck (G-01)
+        run: pnpm typecheck
+
+      - name: Unit tests (G-02)
+        run: pnpm test
+
+      - name: Build (G-01)
+        run: pnpm build
+
+      - name: Offline gate (G-03)
+        run: pnpm check:offline
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: offline/dist
+
+  deploy:
+    name: 部署到 GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

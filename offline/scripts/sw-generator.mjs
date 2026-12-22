@@ -28,6 +28,8 @@ export function collectPrecacheFiles(distDir) {
       }
       const rel = path.relative(distDir, full).split(path.sep).join('/');
       if (rel === SW_FILENAME) continue;
+      // 托管平台配置（Cloudflare Pages 等）不是站点资源，不进预缓存
+      if (rel === '_headers' || rel === '_redirects') continue;
       files.push(rel);
     }
   };

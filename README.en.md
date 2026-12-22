@@ -1,3 +1,16 @@
+> **Xingdao Workshop Offline (offline derivative, see `offline/`)**
+> This repository hosts a pure front-end offline derivative in `offline/`: only the Crop/Compost and Flower Hybridization planning workbenches, installable as a PWA with local-only data and JSON backup/restore. It contains **no automation, no desktop shell and no network capabilities**.
+>
+> - **Baseline**: based on [architect9331/MaaPetit](https://github.com/architect9331/MaaPetit) commit `87abfcf`; full upstream git history, copyright and attribution are preserved.
+> - **Main changes**: removed all automation and desktop dependencies (Tauri / MaaFramework / automation panels), rebuilt as a standalone Web/PWA; trimmed modules and locales (Simplified Chinese only); replaced icons with self-drawn assets and local glyphs; added local storage, hash routing, theme, PWA precache, About page and data management.
+> - **Statement**: does not connect to the game, read memory/saves, simulate input, or modify the client; unofficial tool, not affiliated with miHoYo or the developers/publishers of Petit Planet. Data is for planning reference only; in-game values prevail.
+> - **Docs**: usage/build in [`offline/README.md`](offline/README.md); acceptance in [`offline/docs/acceptance.md`](offline/docs/acceptance.md); releases in [`offline/docs/releases.md`](offline/docs/releases.md); derivative notice in [`NOTICE`](NOTICE); contributing in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+> - **License**: AGPL-3.0-only (see [`LICENSE`](LICENSE)); online versions link to the corresponding source tag.
+>
+> The original upstream MaaPetit README follows; its automation/desktop statements apply to the upstream desktop app only, not to the offline derivative.
+
+---
+
 <div align="center">
 
 <img src="resource/icon.png" alt="MaaPetit" width="220" height="220" />

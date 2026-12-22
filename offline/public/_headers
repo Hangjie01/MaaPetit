@@ -1,0 +1,20 @@
+# Cloudflare Pages 缓存策略（GitHub Pages 会忽略此文件，见 docs/deploy.md）
+# 带内容哈希的静态资源可长期缓存；入口页、SW 与 manifest 必须每次校验，保证更新与回滚及时生效。
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
