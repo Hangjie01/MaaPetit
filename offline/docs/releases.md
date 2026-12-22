@@ -6,7 +6,7 @@
 
 | 版本 | Tag | 线上地址 | 部署方式 | 发布日期 | 状态 |
 |---|---|---|---|---|---|
-| 0.1.0 | `offline-v0.1.0` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`，tag 触发） | 2026-12-22 | 首次发布 |
+| 0.1.0 | `offline-v0.1.0` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`；首次通过 `workflow_dispatch --ref offline-v0.1.0` 触发） | 2026-12-22 | 已上线（线上复核 14/14 ✅） |
 
 ## v0.1.0（2026-12-22）
 
@@ -25,6 +25,18 @@
 - 流程：`pnpm install --frozen-lockfile` → `check:deps` → `typecheck` → `test` → `build` → `check:offline` → 上传 `offline/dist` → 部署 GitHub Pages
 - 线上复核记录：见文末「部署复核」。
 
-## 部署复核
+## 部署复核（v0.1.0，2026-12-22）
 
-- 待 tag 推送与工作流完成后补录（运行 ID、完成时间、线上 HTTP / SW / 离线 / 源码链接校验结果）。
+- **Tag / 提交**：`offline-v0.1.0`（annotated tag `4973ba53…`）→ 提交 `627a0ae889db88b4028b31b0a3cbd2e8b30bfb47`。
+- **Pages 设置**：Source = GitHub Actions（`build_type: workflow`）；`https_enforced: true`。
+- **触发方式**：首次发布使用 `gh workflow run offline-pages.yml --ref offline-v0.1.0` 手动触发。首次运行 `51015159964` 的构建作业通过，但部署作业被 `github-pages` 环境的默认分支保护拒绝（`Tag "offline-v0.1.0" is not allowed to deploy to github-pages due to environment protection rules`）；已在环境 `github-pages` 的部署分支策略中新增 `offline-v*`（tag），重跑成功。后续推送 `offline-v*` tag 可直接触发同一流水线。
+- **成功运行**：run [`51015441409`](https://github.com/Hangjie01/MaaPetit/actions/runs/51015441409) —— 构建作业通过（`pnpm install --frozen-lockfile`、`check:deps`、`typecheck`、`test` 31 文件/286 用例、`build`、`check:offline`），部署作业通过（GitHub Pages）。线上 `sw.js` 版本 `xingdao-precache-dac56202977c`。
+- **默认分支补充**：为让流水线与 Issue 模板在默认分支生效，`main` 上新增两个仅含配置的提交：`e46fc035`（`.github/workflows/offline-pages.yml`）、`ba138574`（离线版 3 个 Issue 模板）；两者内容与 `offline-v0.1.0` 中同名文件一致，不改动上游代码。同时为 fork 开启 Issues（此前 fork 默认关闭，`issues/new/choose` 为 404）。
+- **线上复核**（Playwright Chromium，`docs/online-check.json`，14/14 通过）：
+  - `https://hangjie01.github.io/MaaPetit/`、`sw.js`、`manifest.webmanifest`、`icons/icon-192.png` 均 HTTP 200；
+  - 落地 `#/crop/handbook`；SW 作用域 `https://hangjie01.github.io/MaaPetit/`，脚本 `…/MaaPetit/sw.js`，缓存 `xingdao-precache-dac56202977c`；
+  - `manifest` 相对路径解析为 `/MaaPetit/manifest.webmanifest`（`display: standalone`、`start_url: ./`、4 个图标）；`apple-touch-icon` 解析为 `/MaaPetit/icons/icon-192.png`；
+  - 关于页 `v0.1.0 / 87abfcf / AGPL-3.0-only / 米哈游 / BWIKI` 可见；「对应源码入口」指向 `https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0`、「许可全文」指向 `https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.0/LICENSE`，两者 HTTP 200；
+  - 子路径下断网硬刷新 `/` 及 `#/crop/radiant|fertilizer|market`、`#/flower/recipes|solver`、`#/about` 全部可用，断网「深度优化」正常输出诊断；控制台 0 错误；
+  - 移动端 375px 无横向溢出、底部双 Tab 正常（`position: static`）。
+- **已知限制**：GitHub Pages 不支持自定义缓存头（`_headers` 被忽略）；`sw.js` 的更新检查仍会在导航时绕过 HTTP 缓存校验，必要时可切换 Cloudflare Pages（见 `deploy.md`）。

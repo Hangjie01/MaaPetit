@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "name": "线上首页可访问",
+      "ok": true,
+      "detail": "作物 · 堆肥 · 星岛工坊 Offline"
+    },
+    {
+      "name": "线上落地 hash 默认路由",
+      "ok": true,
+      "detail": "#/crop/handbook"
+    },
+    {
+      "name": "SW 注册在 /MaaPetit/ 子路径作用域",
+      "ok": true,
+      "detail": "{'scope': 'https://hangjie01.github.io/MaaPetit/', 'active': 'https://hangjie01.github.io/MaaPetit/sw.js'}"
+    },
+    {
+      "name": "预缓存写入",
+      "ok": true,
+      "detail": "['xingdao-precache-dac56202977c']"
+    },
+    {
+      "name": "manifest 解析到子路径",
+      "ok": true,
+      "detail": "{'href': 'https://hangjie01.github.io/MaaPetit/manifest.webmanifest', 'raw': './manifest.webmanifest'}"
+    },
+    {
+      "name": "manifest 字段完整",
+      "ok": true,
+      "detail": "{'name': '星岛工坊 Offline', 'start_url': './', 'icons': 4}"
+    },
+    {
+      "name": "apple-touch-icon 解析正确",
+      "ok": true,
+      "detail": "https://hangjie01.github.io/MaaPetit/icons/icon-192.png"
+    },
+    {
+      "name": "线上关于页版本与基线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "线上源码与许可链接指向 tag",
+      "ok": true,
+      "detail": "[['查看 AGPL-3.0 许可全文', 'https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.0/LICENSE'], ['对应源码入口', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0'], ['对应源码', 'https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0'], ['AGPL-3.0-onl"
+    },
+    {
+      "name": "线上页脚四要素",
+      "ok": true,
+      "detail": "星岛工坊 Offline v0.1.0 | · | 对应源码 | · | AGPL-3.0-only | · | 非官方工具，与游戏官方无关 | 衍生自 | MaaPetit | @87abfcf"
+    },
+    {
+      "name": "线上子路径断网硬刷新全路由可用",
+      "ok": true,
+      "detail": "{'/': True, '#/crop/radiant': True, '#/crop/fertilizer': True, '#/crop/market': True, '#/flower/recipes': True, '#/flower/solver': True, '#/about': True}"
+    },
+    {
+      "name": "线上断网求解可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "线上控制台无错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "线上移动端无横向溢出且底部 Tab 正常",
+      "ok": true,
+      "detail": "{'w': [375, 375], 'nav': {'pos': 'static', 'text': '作物 · 堆肥 | 花朵杂交'}}"
+    }
+  ],
+  "passed": 14,
+  "total": 14
+}

@@ -167,8 +167,16 @@
 - 微信内置浏览器等可正常使用但可能不保证可安装；Service Worker 不可用时自动降级为普通网页（功能不缺失，仅失去离线）。
 - GitHub Pages 不支持自定义 `Cache-Control` 响应头（`_headers` 被忽略），需要严格 `no-cache` 时改用 Cloudflare Pages（见 `docs/deploy.md`）。
 
-## 8. 线上验收记录
+## 8. 线上验收记录（2026-12-22 补录）
 
-- 部署方式：推送 tag `offline-v0.1.0` 触发 `.github/workflows/offline-pages.yml` → GitHub Pages。
-- 线上地址：`https://hangjie01.github.io/MaaPetit/`（子路径部署）。
-- 部署流水线运行记录与线上复核结果：见 `docs/releases.md` 与本节末尾（部署完成后补录）。
+- **线上地址**：`https://hangjie01.github.io/MaaPetit/`（GitHub Pages，子路径部署，HTTPS）。
+- **对应版本**：tag `offline-v0.1.0` → 提交 `627a0ae8`；部署流水线 run [`51015441409`](https://github.com/Hangjie01/MaaPetit/actions/runs/51015441409) 构建 + 部署均通过。
+- **线上复核**（Playwright Chromium，明细见 `docs/online-check.json`，**14/14 通过**）：
+  - 首页 / `sw.js` / `manifest.webmanifest` / 图标均 HTTP 200；落地 `#/crop/handbook`；
+  - SW 注册作用域与脚本均为 `/MaaPetit/` 子路径，缓存键 `xingdao-precache-dac56202977c`；
+  - manifest（`standalone`、`start_url: ./`、4 图标）与 `apple-touch-icon` 解析正确；
+  - 关于页版本 / 基线 / 许可 / 来源 / 非官方声明可见；「对应源码」与「许可全文」链接指向 `offline-v0.1.0` 且 HTTP 200；Issues 入口已开启（fork 此前默认关闭 Issues）；
+  - 子路径下断网硬刷新 `/` 与 6 个路由均可用、断网求解器可出诊断、控制台 0 错误；
+  - 移动端 375px 无横向溢出、底部双 Tab 在文档流内。
+- **设置留档**：Pages Source = GitHub Actions；`github-pages` 环境部署策略新增 `offline-v*` tag（否则 tag 构建会被环境规则拒绝部署，首次 run `51015159964` 即因此失败，重跑成功）；`main` 上补两个仅含配置的提交（工作流与离线版 Issue 模板，内容与 tag 一致）；开启 fork 的 Issues。详见 `docs/releases.md`。
+- **状态说明**：G-07 的真机 iOS Safari / Android Chrome 走查仍待人工完成（§7），其余 Gate、12 条回归（桌面 Chromium + 375px 触屏模拟）与线上复核已通过。
