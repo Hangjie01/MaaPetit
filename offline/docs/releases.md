@@ -7,6 +7,7 @@
 | 版本 | Tag | 线上地址 | 部署方式 | 发布日期 | 状态 |
 |---|---|---|---|---|---|
 | 0.1.0 | `offline-v0.1.0` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`；首次通过 `workflow_dispatch --ref offline-v0.1.0` 触发） | 2026-12-22 | 已上线（线上复核 14/14 ✅） |
+| 0.1.1 | `offline-v0.1.1` | https://hangjie01.github.io/MaaPetit/ | GitHub Pages（`.github/workflows/offline-pages.yml`，推送 tag 触发） | 2026-12-22 | 已上线（修复真机反馈；线上复核 14/14 ✅） |
 
 ## v0.1.0（2026-12-22）
 
@@ -17,6 +18,16 @@
 - 源码入口：https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.0
 - 许可全文：https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.0/LICENSE
 - 回滚目标：无（首个版本）。
+
+## v0.1.1（2026-12-22）
+
+- 上游基线：`architect9331/MaaPetit` @ `87abfcf`（同 v0.1.0）
+- 修复（真机走查反馈）：双约束排阵计算器的障碍标记原先依赖左键标记 / 右键取消，触屏无法取消障碍；现改为「涂抹障碍」工具下屏幕点击标记障碍、再次点击取消标记（拖动按起始格统一标记或取消），不再依赖左右键；手动摆花工具行为保持不变（点击 / 拖动落花、右键或空位橡皮擦除），长按不再触发额外切换。
+- 实现：新增 `src/utils/flowerCellEdit.ts`（纯函数 `applyCustomGardenEdit`）与 `tests/flowerCellEdit.test.ts`（6 条）；`FlowerWorkbenchModal.tsx` 画布事件改接；`zh-CN.ts` 更新 `paintHintObstacle` / `obstacleCellTooltip` 文案。
+- 校验结果：`pnpm check:deps` ✅ · `pnpm typecheck` ✅ · `pnpm test` 32 文件 / 292 用例 ✅ · `pnpm build` ✅（SW 预缓存 18 文件 1829.9 KB ≤ 3 MB）· `pnpm check:offline` 156 文件 0 命中 ✅ · Playwright 桌面 + 390px 触屏 17/17 通过（点击标记、再点取消并恢复原花位、右键不改变格子、拖动连续标记 / 取消、手动摆花点障碍不覆盖且右键仍可擦除、触屏轻点标记 / 取消、无溢出、0 报错、0 外发）。
+- 源码入口：https://github.com/Hangjie01/MaaPetit/tree/offline-v0.1.1
+- 许可全文：https://github.com/Hangjie01/MaaPetit/blob/offline-v0.1.1/LICENSE
+- 回滚目标：`offline-v0.1.0`（重新部署旧 tag）。
 
 ## 部署流水线
 

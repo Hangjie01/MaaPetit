@@ -44,6 +44,7 @@ import {
   switchFlowerFamily,
   type FlowerPlan,
 } from '@/utils/flowerPlan';
+import { applyCustomGardenEdit } from '@/utils/flowerCellEdit';
 import { matchesHandbookQuery, matchesProgress } from '@/utils/handbook';
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -863,6 +864,8 @@ export function FlowerWorkbenchModal({
     setMaxCountDraft(String(value));
   }, []);
   const [isPainting, setIsPainting] = useState(false);
+  // 涂抹障碍拖动时按起始格决定整段是标记还是取消。
+  const obstacleDragTargetRef = useRef<boolean | null>(null);
 
   const saveFailed = useSaveWorkbenchProgress(OWNED_STORAGE_KEY, owned, open, undefined, {
     load: loadOwnedSet,
@@ -883,7 +886,10 @@ export function FlowerWorkbenchModal({
 
   useEffect(() => {
     if (!open) return;
-    const onMouseUp = () => setIsPainting(false);
+    const onMouseUp = () => {
+      setIsPainting(false);
+      obstacleDragTargetRef.current = null;
+    };
     window.addEventListener('mouseup', onMouseUp);
     return () => window.removeEventListener('mouseup', onMouseUp);
   }, [open]);
@@ -1163,32 +1169,21 @@ export function FlowerWorkbenchModal({
     if (custom) updatePlan(custom);
   };
 
-  const applyCustomCellAction = (index: number, isRightClick = false) => {
+  const applyCustomCellAction = (index: number, options: { erase?: boolean; obstacleTarget?: boolean } = {}) => {
     setPlan((prev) => {
       if (!canEdit || !canEditFlowerLayout(prev, displayedParams)) return prev;
-      if (customTool === 'obstacle' || prev.customObstacles[index]) {
-        if (prev.customObstacles[index] === !isRightClick) return prev;
-        const obstacles = [...prev.customObstacles];
-        obstacles[index] = !isRightClick;
-        return { ...prev, customObstacles: obstacles, manualCells: customTool === 'obstacle' ? null : prev.manualCells };
-      }
-
-      const base = prev.manualCells ?? solvedLayout.cells;
-      const nextVal: FlowerPlantCell | null =
-        isRightClick || brushColor === null ? null : { family: simFamily, color: brushColor };
-      const curr = base[index];
-      if (
-        (curr === null && nextVal === null) ||
-        (curr !== null &&
-          nextVal !== null &&
-          curr.family === nextVal.family &&
-          curr.color === nextVal.color)
-      ) {
-        return prev;
-      }
-      const copy = [...base];
-      copy[index] = nextVal;
-      return { ...prev, manualCells: copy };
+      const next = applyCustomGardenEdit(
+        { customObstacles: prev.customObstacles, manualCells: prev.manualCells },
+        index,
+        {
+          tool: customTool,
+          brush: brushColor === null ? null : { family: simFamily, color: brushColor },
+          solvedCells: solvedLayout.cells,
+          erase: options.erase,
+          obstacleTarget: options.obstacleTarget,
+        },
+      );
+      return next ? { ...prev, ...next } : prev;
     });
   };
 
@@ -2336,22 +2331,36 @@ export function FlowerWorkbenchModal({
                                     cell && (info.blocked ? t('flowerWorkbench.blockedBadge') :
                                       `×${info.targetJudgments} +${info.byproductJudgments}`)].filter(Boolean).join(' ')}
                                   onClick={diagnose || !canEdit ? () => inspect(idx === inspected ? null : idx)
-                                    : e => { if (e.detail === 0) applyCustomCellAction(idx, false); }}
+                                    : e => { if (e.detail === 0) applyCustomCellAction(idx); }}
                                   onMouseDown={(e) => {
                                     if (!canEdit || diagnose || e.button === 1) return;
+                                    // 涂抹障碍只响应主键/屏幕点击：点击标记，再次点击取消。
+                                    if (customTool === 'obstacle' && e.button !== 0) return;
                                     e.preventDefault();
                                     setIsPainting(true);
-                                    applyCustomCellAction(idx, e.button === 2);
+                                    if (customTool === 'obstacle') {
+                                      const target = !Boolean(customObstacles[idx]);
+                                      obstacleDragTargetRef.current = target;
+                                      applyCustomCellAction(idx, { obstacleTarget: target });
+                                    } else {
+                                      applyCustomCellAction(idx, { erase: e.button === 2 });
+                                    }
                                   }}
                                   onMouseEnter={(e) => {
                                     if (!diagnose && canEdit && isPainting) {
-                                      applyCustomCellAction(idx, (e.buttons & 2) !== 0);
+                                      if (customTool === 'obstacle') {
+                                        const target = obstacleDragTargetRef.current;
+                                        if (target !== null) applyCustomCellAction(idx, { obstacleTarget: target });
+                                      } else {
+                                        applyCustomCellAction(idx, { erase: (e.buttons & 2) !== 0 });
+                                      }
                                     }
                                   }}
                                   onContextMenu={(e) => {
                                     if (!canEdit || diagnose) return;
                                     e.preventDefault();
-                                    applyCustomCellAction(idx, true);
+                                    // 涂抹障碍不响应右键/长按（避免重复切换）；手动摆花保留右键擦除。
+                                    if (customTool === 'plant') applyCustomCellAction(idx, { erase: true });
                                   }}
                                   data-mp-tooltip={
                                     isObstacle
